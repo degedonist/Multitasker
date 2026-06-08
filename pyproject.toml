@@ -1,0 +1,28 @@
+[project]
+name = "taskmanager"
+version = "1.0.0"
+description = "Task Manager API"
+requires-python = ">=3.11"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM", "ARG"]
+ignore = ["B008", "E501", "E712"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["app/tests"]
+markers = [
+    "unit: unit tests (no docker)",
+    "integration: integration tests (requires docker)",
+]
+
+[tool.coverage.run]
+source = ["app"]

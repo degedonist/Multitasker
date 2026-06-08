@@ -1,0 +1,16 @@
+services:
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    environment:
+      DATABASE_URL: postgresql+asyncpg://taskuser:taskpass@db:5432/taskdb
+      SECRET_KEY: test-secret-key
+      PYTHONPATH: /app
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - taskmanager-net
+    command: >
+      sh -c "alembic upgrade head && python -m pytest app/tests/test_integration/ -v --exitfirst"
